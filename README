@@ -55,3 +55,5 @@ Q: Why do I get a message "The image is not loaded because of a server error." a
 A: That is because there is a connection error. Please check log file to see the log. There are some possible reasons:
 - the image library is not configured correctly. Please see requirement in http://doc.ez.no/Extensions/eZ-Image-Editor/Setup-and-user-guide-eZ-Image-Editor/Requirements.
 - connection error. Please make sure the connection is working.
+
+**Official status:** Officially Deprecated for Exponential 6 (replaced by expimageeditor).

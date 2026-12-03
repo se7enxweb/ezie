@@ -17,6 +17,7 @@
         "se7enxweb/ezie-ls": "self.version"
     },
     "extra": {
+        "exponential": { "status": "deprecated", "replaced-by": "expimageeditor" },
         "exponential-extension-name": "ezie",
         "ezpublish-legacy-extension-name": "ezie"
     }
