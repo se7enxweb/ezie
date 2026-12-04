@@ -104,7 +104,7 @@
                              </div>
 
                             <input type="hidden" name="color" value="FFFFFF" />
-                            <div id="colorSelector"><div style="background-color: #ffffff"></div></div>
+                            <div id="colorSelector"><div></div></div>
                             <button type="button">{'Ok'|i18n('design/standard/ezie')}</button>
                         </div>
 

@@ -12,6 +12,8 @@
 	width: 30px;
 	height: 30px;
 	background: url(../../images/ezie/colorpicker/select.png) center;
+	/* the default background color of a rotation (white); the color picker sets the chosen one */
+	background-color: #ffffff;
 }
 
 .colorpicker {
