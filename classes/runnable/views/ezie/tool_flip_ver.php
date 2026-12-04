@@ -32,7 +32,7 @@ class ToolFlipVer extends \Exponential\Runnable\ModuleView
 
         $prepare_action = new \eZIEImagePreAction();
 
-        $prepare_action->apply( \eZIEImageToolFlipVertically::filter() );
+        $prepare_action->apply( \eZIEImageToolFlipVertically::filter( $prepare_action->getRegion() ) );
 
         return $this->viewResult( isset( $Result ) ? $Result : null, null );
     }

@@ -121,58 +121,46 @@ class eZIEEzcGDHandler extends ezcImageGdHandler implements eZIEEzcConversions
     {
         $resource = $this->getActiveResource();
 
-        $w = imagesx( $resource );
-        $h = imagesy( $resource );
-
-        $newResource = imagecreatetruecolor( $w, $h );
-
-        imagealphablending( $newResource, false );
-        imagesavealpha( $newResource, true );
-
-        $res = imagecopyresampled( $newResource, $resource,
-            0, 0,
-            0, $h,
-            $w, $h,
-            $w, - $h );
-
-        if ( $res === false )
+        if ( $region )
         {
-            throw new ezcImageFilterFailedException( 'rotate', 'Rotation of image failed.' );
+            $newResource = $this->region( "verticalFlipImg", $resource, $region );
+        }
+        else
+        {
+            $newResource = $this->verticalFlipImg( $resource );
         }
 
-        // GD images are objects since PHP 8 and freed with their last reference
-        // (imagedestroy() is deprecated as of PHP 8.5)
         $this->setActiveResource( $newResource );
     }
 
     /**
+     * Flips an image vertically (in place), returns it
      *
      * @param  $resource
-     * @return unknown_type
+     * @return GdImage|resource
+     */
+    private function verticalFlipImg( $resource )
+    {
+        if ( !imageflip( $resource, IMG_FLIP_VERTICAL ) )
+        {
+            throw new ezcImageFilterFailedException( 'verticalFlip', 'Vertical flip of image failed.' );
+        }
+        return $resource;
+    }
+
+    /**
+     * Flips an image horizontally (in place), returns it
+     *
+     * @param  $resource
+     * @return GdImage|resource
      */
     private function horizontalFlipImg( $resource )
     {
-        $w = imagesx( $resource );
-        $h = imagesy( $resource );
-
-        $newResource = imagecreatetruecolor( $w, $h );
-
-        imagealphablending( $newResource, false );
-        imagesavealpha( $newResource, true );
-
-        $res = imagecopyresampled( $newResource, $resource,
-            0, 0,
-            $w, 0,
-            $w, $h, - $w, $h );
-
-        if ( $res === false )
+        if ( !imageflip( $resource, IMG_FLIP_HORIZONTAL ) )
         {
-            throw new ezcImageFilterFailedException( 'rotate', 'Rotation of image failed.' );
+            throw new ezcImageFilterFailedException( 'horizontalFlip', 'Horizontal flip of image failed.' );
         }
-
-        // GD images are objects since PHP 8 and freed with their last reference
-        // (imagedestroy() is deprecated as of PHP 8.5)
-        return $newResource;
+        return $resource;
     }
 
     /* (non-PHPdoc)

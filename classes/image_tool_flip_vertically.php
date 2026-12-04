@@ -11,16 +11,18 @@
 class eZIEImageToolFlipVertically extends eZIEImageAction
 {
     /**
-    * Creates a vertical flip filter
-    * 
-    * @return array( ezcImageFilter )
-    */
-    static function filter()
+     * Creates a vertical flip filter
+     * @param  array(int) $region Affected region, as an array of 4 keys: w, h, x, y
+     * @return array( ezcImageFilter )
+     */
+    static function filter( $region = null )
     {
         return array(
-            new ezcImageFilter( 
+            new ezcImageFilter(
                 'verticalFlip',
-                array()
+                array(
+                    'region' => $region
+                )
             )
         );
     }
