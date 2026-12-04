@@ -69,7 +69,7 @@ ezie.eziehistory = function() {
             history[history_version].image = image_url;
             history[history_version].thumbnail = thumbnail_url;
 
-            for (i = history_version + 1; i < history.length; ++i) {
+            for (var i = history_version + 1; i < history.length; ++i) {
                 history[i] = null;
             }
 

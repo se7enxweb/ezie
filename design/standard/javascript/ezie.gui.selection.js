@@ -55,9 +55,26 @@ ezie.gui.selection_impl = function() {
             deactivate()
         } else {
             activate();
+            showDimensions();
         }
 
     //$.log('[selection] (x, y) : (' + selection.x + ',  ' + selection.y + ') - (w, h)' + '(' + selection.w + ', ' + selection.h + ')');
+    };
+
+    // The Select options show the size of the selection in pixels of the
+    // image (the selection is drawn on the zoomed image); not while the user
+    // types a size there.
+    var showDimensions = function () {
+        var fields = $('#optsSelect input[name="selection_width"], #optsSelect input[name="selection_height"]');
+        if (!fields.length || fields.is(document.activeElement) || !ezie.gui.config.zoom) {
+            return;
+        }
+        var zoom = ezie.gui.config.zoom().get();
+        if (!zoom) {
+            return;
+        }
+        $('#optsSelect input[name="selection_width"]').val(Math.round(selection.w * 100 / zoom));
+        $('#optsSelect input[name="selection_height"]').val(Math.round(selection.h * 100 / zoom));
     };
 
     var deactivate = function () {
@@ -91,7 +108,7 @@ ezie.gui.selection_impl = function() {
     };
 
     var getArrayZoomedSelection = function(zoom) {
-        select = getZoomedSelection(zoom);
+        var select = getZoomedSelection(zoom);
 
         return {
             'selection[x]': select.x,
@@ -102,7 +119,7 @@ ezie.gui.selection_impl = function() {
     }
 
     var getArraySelection = function() {
-        select = getSelection();
+        var select = getSelection();
         var res = [];
         res['x'] = select.x;
         res['y'] = select.y;

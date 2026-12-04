@@ -38,7 +38,7 @@
                 }
 
                 url = url.substring(9, url.lastIndexOf(']'));
-                e = ezie.gui.eziegui.getInstance();
+                var e = ezie.gui.eziegui.getInstance();
                 // opening ui with the url to call to prepare the image to be
                 // edited
                 e.open(url, this);
