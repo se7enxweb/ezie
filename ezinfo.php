@@ -13,7 +13,7 @@ class ezieInfo
     static function info()
     {
         return array( 'Name' => "eZ Image Editor LS",
-                      'Version' => "6.0.21",
+                      'Version' => "6.0.22",
                       'Official status' => "Deprecated",
                       'Replaced by' => "expimageeditor",
                       'Copyright' => "Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved. Copyright (C) eZ Systems AS. All rights reserved.",
