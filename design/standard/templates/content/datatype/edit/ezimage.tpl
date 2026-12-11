@@ -9,10 +9,18 @@
 {let attribute_content=$attribute.content}
 {def $alt_text_required = $attribute.contentclass_attribute.data_int2|eq( 1 )}
 
-{* Current image. *}
+{* New image file for upload: first, so the field reads upload, then what is there now. *}
+<div class="block">
+    <input type="hidden" name="MAX_FILE_SIZE" value="{$attribute.contentclass_attribute.data_int1|mul( 1024, 1024 )}" />
+    <label for="ezcoa-{if ne( $attribute_base, 'ContentObjectAttribute' )}{$attribute_base}-{/if}{$attribute.contentclassattribute_id}_{$attribute.contentclass_attribute_identifier}_file">{'New image file for upload'|i18n( 'design/standard/content/datatype' )}:</label>
+    <input id="ezcoa-{if ne( $attribute_base, 'ContentObjectAttribute' )}{$attribute_base}-{/if}{$attribute.contentclassattribute_id}_{$attribute.contentclass_attribute_identifier}_file" class="box ezcc-{$attribute.object.content_class.identifier} ezcca-{$attribute.object.content_class.identifier}_{$attribute.contentclass_attribute_identifier}" name="{$attribute_base}_data_imagename_{$attribute.id}" type="file" />
+</div>
+
+{* The current image, its details, the image editor's Edit button and the "Remove image" button: only when the
+   field holds an image. Without one there is nothing to show, edit or remove, so the upload above stands alone. *}
+{if $attribute_content.original.is_valid}
 <div class="block">
     <label>{'Current image'|i18n( 'design/standard/content/datatype' )}:</label>
-    {section show=$attribute_content.original.is_valid}
 
     <table class="list" cellspacing="0">
         <tr>
@@ -34,36 +42,14 @@
            class="button ezieEdit ezieEditButton"
            name="ezieEdit[{array( "ezie/prepare", $attribute.contentobject_id, $attribute.language_code, $attribute.id, $attribute.version )|implode( '/' )|ezurl( no )}]"
            id="ezieEdit_{$attribute.id}_{$attribute.version}_{$attribute.contentobject_id}"
-           value="{'Edit'|i18n( 'design/standard/ezie' )}"
-           {if $attribute_content.original.is_valid|not} disabled="disabled"{/if}
-           />
+           value="{'Edit'|i18n( 'design/standard/ezie' )}" />
 
-           {section-else}
-           <p>{'There is no image file.'|i18n( 'design/standard/content/datatype' )}</p>
-    {/section}
-
-
-    {section show=$attribute_content.original.is_valid}
     <input class="button"
            type="submit"
            name="CustomActionButton[{$attribute.id}_delete_image]"
            value="{'Remove image'|i18n( 'design/standard/content/datatype' )}" />
-    {section-else}
-    <input class="button-disabled"
-           type="submit"
-           name="CustomActionButton[{$attribute.id}_delete_image]"
-           value="{'Remove image'|i18n( 'design/standard/content/datatype' )}"
-           disabled="disabled" />
-    {/section}
 </div>
-
-
-{* New image file for upload. *}
-<div class="block">
-    <input type="hidden" name="MAX_FILE_SIZE" value="{$attribute.contentclass_attribute.data_int1|mul( 1024, 1024 )}" />
-    <label for="ezcoa-{if ne( $attribute_base, 'ContentObjectAttribute' )}{$attribute_base}-{/if}{$attribute.contentclassattribute_id}_{$attribute.contentclass_attribute_identifier}_file">{'New image file for upload'|i18n( 'design/standard/content/datatype' )}:</label>
-    <input id="ezcoa-{if ne( $attribute_base, 'ContentObjectAttribute' )}{$attribute_base}-{/if}{$attribute.contentclassattribute_id}_{$attribute.contentclass_attribute_identifier}_file" class="box ezcc-{$attribute.object.content_class.identifier} ezcca-{$attribute.object.content_class.identifier}_{$attribute.contentclass_attribute_identifier}" name="{$attribute_base}_data_imagename_{$attribute.id}" type="file" />
-</div>
+{/if}
 
 {* Alternative image text. *}
 <div class="block">
